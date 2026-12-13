@@ -7,6 +7,7 @@ const { PORT = 5000 } = process.env;
 const app = express();
 
 app.use(express.json());
+app.use(express.static(new URL("../frontend/dist", import.meta.url).pathname));
 app.use("/api", router);
 app.use((err, req, res, next) => {
   if (!err.status) console.error(err);
